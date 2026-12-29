@@ -1,4 +1,4 @@
-name: update
+name: refresh
 on:
   schedule:
     - cron: "43 * * * *"
@@ -33,6 +33,6 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v4
       # Stops GitHub pausing the schedule after 60 quiet days.
-      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/enable"
         env:
           GH_TOKEN: ${{ github.token }}
